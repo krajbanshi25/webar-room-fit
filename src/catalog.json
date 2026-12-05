@@ -1,0 +1,96 @@
+[
+  {
+    "id": "ArmChair_01",
+    "name": "Ida armchair",
+    "category": "Seating",
+    "blurb": "Deep seat, carved frame, tall rounded back.",
+    "author": "Kirill Sannikov",
+    "fabric": {
+      "label": "Fabric",
+      "rule": {
+        "maxSaturation": 0.16,
+        "minValue": 0.42
+      },
+      "options": [
+        {
+          "name": "Chalk",
+          "color": null
+        },
+        {
+          "name": "Sage",
+          "color": "#8a9a7b"
+        },
+        {
+          "name": "Terracotta",
+          "color": "#b5654a"
+        },
+        {
+          "name": "Ink",
+          "color": "#2f3a4f"
+        }
+      ]
+    }
+  },
+  {
+    "id": "sofa_02",
+    "name": "Buttoned sofa",
+    "category": "Seating",
+    "blurb": "Deep-buttoned leather, rolled arms, curved wooden legs.",
+    "author": "Kirill Sannikov",
+    "fabric": {
+      "label": "Leather",
+      "contrast": 0.45,
+      "rule": {
+        "maxWarmth": 0.25,
+        "blur": 4
+      },
+      "options": [
+        {
+          "name": "Black",
+          "color": null
+        },
+        {
+          "name": "Cognac",
+          "color": "#8a4b26"
+        },
+        {
+          "name": "Oxblood",
+          "color": "#5e2320"
+        },
+        {
+          "name": "Bottle green",
+          "color": "#27402f"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mid_century_lounge_chair",
+    "name": "Lounge chair",
+    "category": "Seating",
+    "blurb": "Quilted leather in a wraparound shell, on a swivel base.",
+    "author": "Kuutti Siitonen"
+  },
+  {
+    "id": "modern_coffee_table_01",
+    "name": "Coffee table",
+    "category": "Tables",
+    "blurb": "Stone-look top on a chunky oak frame.",
+    "author": "Amin",
+    "turn": 90
+  },
+  {
+    "id": "side_table_tall_01",
+    "name": "Tall side table",
+    "category": "Tables",
+    "blurb": "Small drawer, splayed legs and a shelf underneath.",
+    "author": "James Ray Cock"
+  },
+  {
+    "id": "potted_plant_02",
+    "name": "Floor plant",
+    "category": "Decor",
+    "blurb": "Leafy floor plant in a terracotta pot.",
+    "author": "Rico Cilliers"
+  }
+]

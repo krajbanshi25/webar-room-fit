@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ebe7e0" />
+    <title>Room Fit</title>
+    <meta name="description" content="See furniture at full size in your own room. WebXR on Android, AR Quick Look on iPhone, a 3D view everywhere else." />
+    <meta property="og:title" content="Room Fit" />
+    <meta property="og:description" content="Six pieces of furniture you can put in your room, at real size, from the browser." />
+    <meta property="og:image" content="/og.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="layout">
+      <header class="masthead">
+        <span class="wordmark">Room Fit</span>
+        <span class="masthead-note">Furniture at real size, in your room</span>
+      </header>
+
+      <section class="viewer" aria-label="3D view">
+        <div id="viewport" class="viewport"></div>
+        <div id="viewer-loading" class="viewer-loading" hidden><span id="viewer-progress"></span></div>
+        <p class="viewer-hint">Drag to turn · pinch or scroll to zoom</p>
+      </section>
+
+      <aside class="panel">
+        <ol id="pieces" class="pieces" aria-label="Pieces"></ol>
+
+        <div class="detail">
+          <p id="piece-category" class="category"></p>
+          <h1 id="piece-name"></h1>
+          <p id="piece-blurb" class="blurb"></p>
+          <p class="size"><span id="piece-size">–</span><small>width × depth × height</small></p>
+
+          <fieldset id="fabric" class="fabric" hidden>
+            <legend><span id="fabric-label">Fabric</span> <span id="fabric-name"></span></legend>
+            <div id="swatches" class="swatches"></div>
+          </fieldset>
+
+          <div class="actions">
+            <button id="view-in-room" class="button primary" type="button">View in your room</button>
+            <label class="toggle"><input id="show-dims" type="checkbox" checked /> Dimensions</label>
+          </div>
+          <p id="ar-note" class="ar-note"></p>
+        </div>
+
+        <footer class="credits">
+          Models and studio light from <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (CC0), by
+          <span id="credit-author"></span>.
+          Built with <a href="https://threejs.org" rel="noopener">three.js</a>.
+          <a href="https://github.com/krajbanshi25/webar-room-fit" rel="noopener">Source</a>
+        </footer>
+      </aside>
+    </div>
+
+    <!-- Shown over the camera view during the Android AR session (WebXR DOM overlay). -->
+    <div id="xr-overlay" class="xr-overlay" hidden>
+      <div class="xr-top">
+        <div>
+          <strong id="xr-name"></strong>
+          <span id="xr-size"></span>
+        </div>
+        <button id="xr-close" class="xr-button" type="button" aria-label="Leave AR">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <p id="xr-hint" class="xr-hint">Point your phone at the floor and move it slowly</p>
+      <div class="xr-bottom">
+        <button id="xr-left" class="xr-button" type="button" aria-label="Turn left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H4V2M4.6 7A9 9 0 1 1 3 12" /></svg>
+        </button>
+        <button id="xr-right" class="xr-button" type="button" aria-label="Turn right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7h5V2M19.4 7A9 9 0 1 0 21 12" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <dialog id="qr-dialog" class="qr-dialog">
+      <h2>Open this on your phone</h2>
+      <p>Scan with the camera. On Android, open it in Chrome; on iPhone, in Safari. Your phone needs to see the floor.</p>
+      <div id="qr" class="qr"></div>
+      <form method="dialog"><button class="button" type="submit">Close</button></form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
