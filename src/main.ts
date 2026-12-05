@@ -2,6 +2,7 @@ import "@fontsource/instrument-serif/400.css";
 import "./style.css";
 import { openQuickLook, quickLookSupported } from "./ar/quicklook";
 import { startPlacement, webxrSupported, type Placement } from "./ar/webxr";
+import { unsupportedNote } from "./lib/ar-note";
 import { CATALOG, type Piece } from "./lib/catalog";
 import { dimensionLabel } from "./lib/recolor";
 import { loadPiece, type LoadedPiece } from "./scene/models";
@@ -127,7 +128,7 @@ async function detectMode() {
     webxr: "Opens your camera. Find a clear patch of floor first.",
     quicklook: "Opens in AR Quick Look. Point your iPhone at the floor.",
     qr: matchMedia("(pointer: coarse)").matches
-      ? "This browser can't place things in your room. Try Chrome on Android, or Safari on iPhone."
+      ? unsupportedNote(navigator.userAgent, navigator.maxTouchPoints)
       : "Room view needs a phone. You'll get a code to scan.",
   }[mode];
 }
