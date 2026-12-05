@@ -4,6 +4,8 @@ See a piece of furniture at its real size in your own room before you buy it. Pi
 
 No markers or printouts. The phone finds the floor on its own.
 
+**Live:** [webar-room-fit-kr.netlify.app](https://webar-room-fit-kr.netlify.app). On a desktop you get the 3D view and a QR code for your phone.
+
 ![Room Fit](public/og.jpg)
 
 ## What it does
