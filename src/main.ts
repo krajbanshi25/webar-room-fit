@@ -124,13 +124,17 @@ async function detectMode() {
   if (await webxrSupported()) mode = "webxr";
   else if (quickLookSupported()) mode = "quicklook";
   else mode = "qr";
+  const phone = matchMedia("(pointer: coarse)").matches;
   note.textContent = {
     webxr: "Opens your camera. Find a clear patch of floor first.",
     quicklook: "Opens in AR Quick Look. Point your iPhone at the floor.",
-    qr: matchMedia("(pointer: coarse)").matches
+    qr: phone
       ? unsupportedNote(navigator.userAgent, navigator.maxTouchPoints)
       : "Room view needs a phone. You'll get a code to scan.",
   }[mode];
+  // The QR code is for moving from a desktop to a phone. On a phone that
+  // can't do AR it leads nowhere, so the note above is all it gets.
+  roomButton.hidden = mode === "qr" && phone;
 }
 void detectMode();
 
