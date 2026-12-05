@@ -5,7 +5,7 @@ import {
   Group,
   HemisphereLight,
   Mesh,
-  PCFSoftShadowMap,
+  VSMShadowMap,
   PerspectiveCamera,
   PlaneGeometry,
   PMREMGenerator,
@@ -49,7 +49,10 @@ export class Viewer {
     r.toneMapping = ACESFilmicToneMapping;
     r.toneMappingExposure = 1.05;
     r.shadowMap.enabled = true;
-    r.shadowMap.type = PCFSoftShadowMap;
+    // VSM rather than PCF: since r18x three.js does PCF with hardware depth
+    // comparison, which on iOS Safari shades the whole floor and the model.
+    // VSM samples an ordinary texture and gives soft edges everywhere.
+    r.shadowMap.type = VSMShadowMap;
     r.setClearColor(0, 0);
     this.renderer = r;
     container.append(r.domElement);

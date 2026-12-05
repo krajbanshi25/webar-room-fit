@@ -34,7 +34,7 @@ The models are Poly Haven's (CC0); the names are mine. See [CREDITS.md](CREDITS.
 
 | | |
 | --- | --- |
-| Rendering | three.js r187, PBR materials, PCF soft shadows, ACES tone mapping |
+| Rendering | three.js r187, PBR materials, soft (VSM) shadows, ACES tone mapping |
 | AR, Android | WebXR Device API: `immersive-ar`, `hit-test`, `dom-overlay` |
 | AR, iOS | three.js USDZExporter + AR Quick Look (`<a rel="ar">`) |
 | Build | Vite 8, TypeScript 6 (strict), ESLint, Vitest |

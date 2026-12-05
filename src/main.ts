@@ -6,8 +6,11 @@ import { CATALOG, type Piece } from "./lib/catalog";
 import { dimensionLabel } from "./lib/recolor";
 import { loadPiece, type LoadedPiece } from "./scene/models";
 import { Viewer } from "./scene/viewer";
+import { watchNetlifyBadge } from "./ui/badge";
 import { $ } from "./ui/dom";
 import { renderQr } from "./ui/qr";
+
+watchNetlifyBadge();
 
 const viewer = new Viewer($("viewport"));
 void viewer.loadEnvironment(`${import.meta.env.BASE_URL}env/studio.jpg`);
