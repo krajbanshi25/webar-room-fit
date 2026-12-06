@@ -6,7 +6,9 @@ No markers or printouts. The phone finds the floor on its own.
 
 **Live:** [webar-room-fit-kr.netlify.app](https://webar-room-fit-kr.netlify.app). On a desktop you get the 3D view and a QR code for your phone.
 
-![Room Fit](public/og.jpg)
+<img src="docs/demo.gif" width="260" alt="Room Fit on an iPhone: a floor plant placed at real size on a wooden floor with AR Quick Look" />
+
+_Recorded on an iPhone 17: the plant opens in AR Quick Look and sits on the floor at its real size._
 
 ## What it does
 
