@@ -45,7 +45,8 @@ The models are Poly Haven's (CC0); the names are mine. See [CREDITS.md](CREDITS.
 src/
   ar/         webxr.ts (session, hit test, placement, twist), quicklook.ts (USDZ export)
   scene/      viewer.ts (renderer, lights, shadow, orbit), models.ts, fabric.ts, dimensions.ts
-  lib/        catalog.ts, recolor.ts (unit tested)
+  lib/        catalog.ts, recolor.ts (unit tested), ar-note.ts (the no-AR message, unit tested)
+  ui/         dom.ts, qr.ts, badge.ts (keeps controls clear of Netlify's badge)
   catalog.json  the pieces, their fabric rules and colour options
 scripts/      fetch the Poly Haven originals, build GLBs, fabric masks and lighting
 ```
@@ -80,7 +81,7 @@ The dev server uses HTTPS with a self-signed certificate. WebXR and the camera o
 ```bash
 npm run build      # typecheck + production build
 npm run preview    # serve dist/
-npm test           # unit tests (recolouring, labels)
+npm test           # unit tests (recolouring, labels, no-AR message)
 npm run lint
 ```
 
@@ -104,6 +105,8 @@ To add a piece: add its Poly Haven ID to `src/catalog.json` (and a `fabric` bloc
 
 Netlify serves HTTPS, which WebXR requires. `netlify.toml` sets a `Permissions-Policy` allowing the camera and `xr-spatial-tracking` for this site only, and caches the hashed JS for a year and the models for a week.
 
+On the free plan Netlify adds a small "Powered by Netlify" badge to the bottom-right corner of every page. The page can't move or restyle it, so `src/ui/badge.ts` watches for it and moves up the controls that would sit underneath. On a paid plan you can turn the badge off under **Project configuration → General**, and the layout goes back to normal by itself.
+
 GitHub Actions runs typecheck, lint, tests and a build on every push.
 
 ## Performance notes
@@ -114,8 +117,8 @@ GitHub Actions runs typecheck, lint, tests and a build on every push.
 
 ## Known limitations
 
-- **Tested so far:** the desktop viewer, recolouring, dimension labels and QR fallback in Chrome, plus a check that the USDZ export produces valid files for every piece. **Not yet tested here:** the live WebXR session and Quick Look, which need a real Android phone and iPhone. Try both before relying on them.
-- WebXR AR is built for Chrome on Android. Browsers without `immersive-ar` support show a message suggesting Chrome or Safari instead.
+- **Tested so far:** the 3D viewer, recolouring, dimension labels and QR code in desktop and phone-sized Chrome, the viewer and shadows in Safari in the iOS Simulator, and a check that the USDZ export produces valid files for every piece. **Not yet tested here:** the live WebXR session and Quick Look, which need a real Android phone and iPhone. Try both before relying on them.
+- WebXR AR is built for Chrome on Android. On a phone with neither WebXR nor Quick Look, *View in your room* is hidden and a note says why: Chrome on Android is told the phone needs Google Play Services for AR, other Android browsers are pointed to Chrome, and iPhone browsers other than Safari are pointed to Safari.
 - Lighting in AR is the page's studio lighting, not estimated from your room, so a piece can look slightly brighter or cooler than the room around it.
 
 ## Licence
