@@ -117,7 +117,7 @@ GitHub Actions runs typecheck, lint, tests and a build on every push.
 
 ## Known limitations
 
-- **Tested so far:** the 3D viewer, recolouring, dimension labels and QR code in desktop and phone-sized Chrome, the viewer and shadows in Safari in the iOS Simulator, and a check that the USDZ export produces valid files for every piece. **Not yet tested here:** the live WebXR session and Quick Look, which need a real Android phone and iPhone. Try both before relying on them.
+- **Tested on:** an iPhone 17 (AR Quick Look from Safari) and an Android phone (WebXR in Chrome). Also the 3D viewer, recolouring, dimension labels and QR code in desktop and phone-sized Chrome, the viewer and shadows in Safari in the iOS Simulator, and a check that the USDZ export produces valid files for every piece.
 - WebXR AR is built for Chrome on Android. On a phone with neither WebXR nor Quick Look, *View in your room* is hidden and a note says why: Chrome on Android is told the phone needs Google Play Services for AR, other Android browsers are pointed to Chrome, and iPhone browsers other than Safari are pointed to Safari.
 - Lighting in AR is the page's studio lighting, not estimated from your room, so a piece can look slightly brighter or cooler than the room around it.
 
